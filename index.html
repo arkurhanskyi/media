@@ -1,0 +1,1181 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Медіаграмотність — Захист від інтернет-шахрайства</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0f1b2d;
+    --surface: #16263e;
+    --surface2: #1e3352;
+    --accent: #00d4aa;
+    --accent2: #ff6b6b;
+    --accent3: #ffd166;
+    --text: #e8f4fd;
+    --text-muted: #7ba7c9;
+    --success: #4ade80;
+    --danger: #f87171;
+    --warning: #fbbf24;
+    --radius: 16px;
+    --radius-sm: 10px;
+    --shadow: 0 8px 32px rgba(0,0,0,0.4);
+    --glow: 0 0 20px rgba(0,212,170,0.3);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    background-image: 
+      radial-gradient(ellipse at 20% 50%, rgba(0,212,170,0.05) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 20%, rgba(255,107,107,0.05) 0%, transparent 50%);
+  }
+
+  /* HEADER */
+  .header {
+    text-align: center;
+    padding: 40px 20px 20px;
+    position: relative;
+  }
+  .header-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--accent), #00b894);
+    color: #0f1b2d;
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 6px 16px;
+    border-radius: 100px;
+    margin-bottom: 16px;
+  }
+  h1 {
+    font-family: 'Baloo 2', cursive;
+    font-size: clamp(26px, 5vw, 44px);
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 10px;
+    background: linear-gradient(135deg, #e8f4fd 30%, var(--accent));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .subtitle {
+    color: var(--text-muted);
+    font-size: 15px;
+    max-width: 500px;
+    margin: 0 auto 30px;
+  }
+
+  /* PROGRESS BAR */
+  .progress-container {
+    max-width: 700px;
+    margin: 0 auto 30px;
+    padding: 0 20px;
+  }
+  .progress-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+  }
+  .progress-bar {
+    height: 10px;
+    background: var(--surface2);
+    border-radius: 100px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), #00b894);
+    border-radius: 100px;
+    transition: width 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+    box-shadow: 0 0 12px rgba(0,212,170,0.5);
+  }
+
+  /* SCORE */
+  .score-display {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+  }
+  .score-card {
+    background: var(--surface);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: var(--radius-sm);
+    padding: 12px 22px;
+    text-align: center;
+    min-width: 100px;
+  }
+  .score-card .val {
+    font-family: 'Baloo 2', cursive;
+    font-size: 28px;
+    font-weight: 800;
+    line-height: 1;
+  }
+  .score-card .lbl {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text-muted);
+    margin-top: 3px;
+  }
+  .score-card.good .val { color: var(--success); }
+  .score-card.bad .val { color: var(--danger); }
+  .score-card.total .val { color: var(--accent3); }
+
+  /* EXERCISE CARD */
+  .exercise-area {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 0 16px 60px;
+  }
+
+  .exercise-card {
+    background: var(--surface);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    animation: slideIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateY(30px) scale(0.97); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  .card-header {
+    background: var(--surface2);
+    padding: 18px 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+  .exercise-num {
+    background: var(--accent);
+    color: #0f1b2d;
+    font-weight: 900;
+    font-size: 13px;
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .exercise-title {
+    font-weight: 800;
+    font-size: 16px;
+    flex: 1;
+  }
+  .platform-tag {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 100px;
+  }
+  .tag-telegram { background: rgba(0,136,204,0.25); color: #48cae4; }
+  .tag-instagram { background: rgba(193,53,132,0.25); color: #e879a0; }
+  .tag-viber { background: rgba(109,55,148,0.25); color: #b39ddb; }
+  .tag-email { background: rgba(255,193,7,0.25); color: #ffd166; }
+  .tag-tiktok { background: rgba(255,0,80,0.2); color: #ff6b9d; }
+
+  /* SCENARIO AREA */
+  .scenario {
+    padding: 24px;
+  }
+
+  /* PHONE MOCKUP */
+  .phone-frame {
+    background: #0a0a0a;
+    border-radius: 20px;
+    border: 2px solid rgba(255,255,255,0.1);
+    overflow: hidden;
+    max-width: 340px;
+    margin: 0 auto 24px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+  }
+  .phone-bar {
+    padding: 10px 16px 8px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+  .phone-bar.telegram-bar { background: #1a2540; }
+  .phone-bar.instagram-bar { background: #1a1a2e; }
+  .phone-bar.viber-bar { background: #1e1040; }
+  .phone-bar.email-bar { background: #1a2010; }
+  .phone-bar.tiktok-bar { background: #0a0a14; }
+  .avatar {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .av-telegram { background: linear-gradient(135deg, #2980b9, #1abc9c); }
+  .av-instagram { background: linear-gradient(135deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); }
+  .av-viber { background: linear-gradient(135deg, #7b2d8b, #9c5db5); }
+  .av-email { background: linear-gradient(135deg, #2d6a4f, #40916c); }
+  .av-tiktok { background: #010101; color: #fff; border: 1px solid #333; }
+  .contact-name {
+    font-weight: 700;
+    font-size: 14px;
+    flex: 1;
+  }
+  .online-dot {
+    width: 8px; height: 8px;
+    background: var(--success);
+    border-radius: 50%;
+    box-shadow: 0 0 6px var(--success);
+  }
+
+  /* MESSAGES */
+  .messages {
+    padding: 14px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    background: #111;
+  }
+  .msg {
+    max-width: 82%;
+    padding: 9px 13px;
+    border-radius: 14px;
+    font-size: 13.5px;
+    line-height: 1.45;
+    animation: msgAppear 0.3s ease;
+  }
+  @keyframes msgAppear {
+    from { opacity: 0; transform: scale(0.95); }
+    to   { opacity: 1; transform: scale(1); }
+  }
+  .msg.incoming {
+    background: #1e2535;
+    border-radius: 4px 14px 14px 14px;
+    align-self: flex-start;
+    color: #e0eaff;
+  }
+  .msg.incoming.telegram { background: #1e2535; }
+  .msg.incoming.instagram { background: #2a1f35; }
+  .msg.incoming.viber { background: #221535; }
+  .msg.incoming.email { background: #1a2510; }
+  .msg.incoming.tiktok { background: #141420; }
+
+  .msg.system {
+    background: rgba(255,193,7,0.1);
+    border: 1px solid rgba(255,193,7,0.3);
+    border-radius: 10px;
+    align-self: center;
+    font-size: 12px;
+    color: var(--warning);
+    text-align: center;
+    max-width: 95%;
+    padding: 7px 12px;
+  }
+  .msg-time { font-size: 10px; color: #555; margin-top: 4px; text-align: right; }
+  .msg-link {
+    color: #5b9bd5;
+    text-decoration: underline;
+    cursor: default;
+    word-break: break-all;
+  }
+  .msg-bold { font-weight: 700; }
+  .msg-emoji { font-size: 20px; }
+  .red-flag {
+    background: rgba(255,107,107,0.15);
+    border: 1px solid rgba(255,107,107,0.3);
+    color: #ffb3b3;
+    border-radius: 8px;
+    padding: 3px 7px;
+    font-size: 12px;
+    display: inline;
+  }
+
+  /* INPUT AREA in phone */
+  .phone-input-area {
+    background: #0d0d0d;
+    border-top: 1px solid rgba(255,255,255,0.06);
+    padding: 10px 12px;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+  .fake-input {
+    flex: 1;
+    background: #1a1a1a;
+    border: 1px solid #2a2a2a;
+    border-radius: 20px;
+    padding: 8px 14px;
+    font-size: 13px;
+    color: #444;
+    font-family: 'Nunito', sans-serif;
+  }
+  .fake-send {
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    background: #333;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px;
+  }
+
+  /* QUESTION */
+  .question-block {
+    background: rgba(0,212,170,0.06);
+    border: 1px solid rgba(0,212,170,0.2);
+    border-radius: var(--radius-sm);
+    padding: 16px 20px;
+    margin-bottom: 16px;
+  }
+  .question-text {
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--accent);
+    margin-bottom: 4px;
+  }
+  .question-hint {
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+
+  /* OPTIONS */
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .option-btn {
+    background: var(--surface2);
+    border: 2px solid rgba(255,255,255,0.08);
+    border-radius: var(--radius-sm);
+    padding: 14px 18px;
+    text-align: left;
+    cursor: pointer;
+    font-family: 'Nunito', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+    transition: all 0.2s;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    line-height: 1.4;
+  }
+  .option-btn:hover:not(:disabled) {
+    border-color: var(--accent);
+    background: rgba(0,212,170,0.08);
+    transform: translateX(4px);
+  }
+  .option-btn:disabled { cursor: default; }
+  .option-btn.correct {
+    border-color: var(--success);
+    background: rgba(74,222,128,0.1);
+    color: #d1fae5;
+  }
+  .option-btn.wrong {
+    border-color: var(--danger);
+    background: rgba(248,113,113,0.1);
+    color: #fee2e2;
+  }
+  .option-btn.neutral-disabled {
+    opacity: 0.45;
+  }
+  .opt-letter {
+    width: 26px; height: 26px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.08);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px;
+    font-weight: 800;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .option-btn.correct .opt-letter { background: var(--success); color: #0f1b2d; }
+  .option-btn.wrong .opt-letter { background: var(--danger); color: #fff; }
+
+  /* FEEDBACK */
+  .feedback {
+    border-radius: var(--radius-sm);
+    padding: 16px 20px;
+    margin-bottom: 16px;
+    animation: fadeUp 0.3s ease;
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .feedback.success {
+    background: rgba(74,222,128,0.1);
+    border: 1px solid rgba(74,222,128,0.3);
+  }
+  .feedback.error {
+    background: rgba(248,113,113,0.1);
+    border: 1px solid rgba(248,113,113,0.3);
+  }
+  .feedback-title {
+    font-weight: 800;
+    font-size: 15px;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .feedback.success .feedback-title { color: var(--success); }
+  .feedback.error .feedback-title { color: var(--danger); }
+  .feedback-text {
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: var(--text-muted);
+  }
+  .feedback-text strong { color: var(--text); font-weight: 700; }
+  .tip-list {
+    margin-top: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .tip-item {
+    display: flex;
+    gap: 8px;
+    font-size: 13px;
+  }
+  .tip-icon { flex-shrink: 0; }
+
+  /* RED FLAGS PANEL */
+  .red-flags-panel {
+    background: rgba(255,107,107,0.07);
+    border: 1px solid rgba(255,107,107,0.2);
+    border-radius: var(--radius-sm);
+    padding: 14px 18px;
+    margin-bottom: 16px;
+  }
+  .red-flags-title {
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--accent2);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .flag-item {
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+    font-size: 13px;
+    color: #ffc9c9;
+    line-height: 1.4;
+    margin-bottom: 6px;
+  }
+
+  /* NEXT BUTTON */
+  .next-btn {
+    width: 100%;
+    padding: 16px;
+    background: linear-gradient(135deg, var(--accent), #00b894);
+    border: none;
+    border-radius: var(--radius-sm);
+    font-family: 'Nunito', sans-serif;
+    font-size: 15px;
+    font-weight: 800;
+    color: #0f1b2d;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    letter-spacing: 0.3px;
+  }
+  .next-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--glow);
+  }
+  .next-btn:active { transform: translateY(0); }
+
+  /* FINAL SCREEN */
+  .final-screen {
+    text-align: center;
+    padding: 40px 24px;
+    animation: slideIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .final-emoji {
+    font-size: 72px;
+    margin-bottom: 20px;
+    display: block;
+    animation: bounce 1s ease infinite alternate;
+  }
+  @keyframes bounce {
+    from { transform: translateY(0); }
+    to   { transform: translateY(-12px); }
+  }
+  .final-title {
+    font-family: 'Baloo 2', cursive;
+    font-size: 32px;
+    font-weight: 800;
+    margin-bottom: 10px;
+  }
+  .final-score-big {
+    font-family: 'Baloo 2', cursive;
+    font-size: 64px;
+    font-weight: 800;
+    background: linear-gradient(135deg, var(--accent3), var(--accent));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1;
+    margin: 10px 0;
+  }
+  .final-summary {
+    color: var(--text-muted);
+    max-width: 400px;
+    margin: 0 auto 30px;
+    line-height: 1.6;
+  }
+  .rules-section {
+    background: var(--surface2);
+    border-radius: var(--radius);
+    padding: 24px;
+    text-align: left;
+    margin-bottom: 24px;
+  }
+  .rules-title {
+    font-weight: 800;
+    font-size: 16px;
+    margin-bottom: 16px;
+    color: var(--accent3);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .rule-item {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    margin-bottom: 12px;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  .rule-num {
+    width: 24px; height: 24px;
+    background: var(--accent);
+    color: #0f1b2d;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+  .restart-btn {
+    background: var(--surface2);
+    border: 2px solid rgba(255,255,255,0.1);
+    border-radius: var(--radius-sm);
+    padding: 14px 28px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .restart-btn:hover { border-color: var(--text-muted); color: var(--text); }
+
+  /* BADGES EARNED */
+  .badges-row {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+  }
+  .badge-item {
+    background: var(--surface2);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 12px;
+    padding: 12px 16px;
+    text-align: center;
+    min-width: 90px;
+  }
+  .badge-item .b-icon { font-size: 28px; }
+  .badge-item .b-name { font-size: 11px; font-weight: 700; color: var(--text-muted); margin-top: 4px; }
+  .badge-item.earned { border-color: var(--accent3); background: rgba(255,209,102,0.08); }
+  .badge-item.earned .b-name { color: var(--accent3); }
+
+  /* HIDDEN */
+  .hidden { display: none !important; }
+
+  @media (max-width: 480px) {
+    .card-header { padding: 14px 16px; }
+    .scenario { padding: 16px; }
+    .phone-frame { max-width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-badge">🛡️ Медіаграмотність · 5 клас</div>
+  <h1>Захист від<br>інтернет-шахраїв</h1>
+  <p class="subtitle">Реальні ситуації — правильні рішення. Навчись розпізнавати шахрайство в соціальних мережах і месенджерах.</p>
+</div>
+
+<div class="progress-container">
+  <div class="progress-label">
+    <span id="progressText">Вправа 1 з 5</span>
+    <span id="progressPct">0%</span>
+  </div>
+  <div class="progress-bar">
+    <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+  </div>
+</div>
+
+<div class="score-display">
+  <div class="score-card good"><div class="val" id="scoreCorrect">0</div><div class="lbl">Вірно</div></div>
+  <div class="score-card bad"><div class="val" id="scoreWrong">0</div><div class="lbl">Помилок</div></div>
+  <div class="score-card total"><div class="val" id="scoreTotal">5</div><div class="lbl">Залишилось</div></div>
+</div>
+
+<div class="exercise-area">
+  <div id="exerciseContainer"></div>
+</div>
+
+<script>
+const exercises = [
+  // ─────────────────── ВПРАВА 1 ───────────────────
+  {
+    id: 1,
+    platform: 'telegram',
+    platformLabel: 'Telegram',
+    platformClass: 'tag-telegram',
+    title: 'Виграш у конкурсі',
+    scenario: {
+      barClass: 'telegram-bar',
+      avatarClass: 'av-telegram',
+      avatarText: '🏆',
+      contactName: 'Конкурс MONOBANK 🎁',
+      messages: [
+        { type: 'system', text: '🔔 Незнайомий контакт написав вам' },
+        { type: 'incoming', time: '14:32', html: '<span class="msg-bold">Вітаємо!</span> 🎉 Ви стали переможцем нашого щорічного розіграшу від MONOBANK!' },
+        { type: 'incoming', time: '14:32', html: 'Ваш номер телефону було обрано серед 50 000 учасників. Приз: <span class="msg-bold">15 000 грн</span> на ваш рахунок!' },
+        { type: 'incoming', time: '14:33', html: 'Для отримання призу нам потрібно підтвердити вашу особистість. Надішліть нам:<br>📋 Повне ім\'я та дата народження<br>💳 Номер банківської картки<br>🔑 Тризначний CVV-код на звороті картки' },
+        { type: 'incoming', time: '14:33', html: 'Поспішайте! Пропозиція діє лише <span class="msg-bold" style="color:#ff6b6b">24 години</span>. Після цього приз перейде наступному учаснику ⏰' },
+      ]
+    },
+    question: 'Що тобі слід зробити?',
+    hint: 'Уважно прочитай повідомлення. Знайди підозрілі ознаки.',
+    options: [
+      { letter: 'А', text: 'Написати своє ім\'я та дату народження, але не надсилати дані картки — це ж безпечно' },
+      { letter: 'Б', text: 'Нічого не відповідати, заблокувати контакт і розповісти батькам або вчителю' },
+      { letter: 'В', text: 'Запитати у них, чи справді вони від Монобанку, і якщо підтвердять — надіслати дані' },
+      { letter: 'Г', text: 'Надіслати все, що просять, щоб отримати гроші' },
+    ],
+    correctIndex: 1,
+    feedback: {
+      success: {
+        title: '✅ Чудово! Ти правильно розпізнав шахрайство!',
+        text: '<strong>Жоден справжній банк ніколи не просить CVV-код і дані картки через месенджер.</strong> Це класичне шахрайство — злочинці видають себе за банк і викрадають гроші. Навіть якби ти написав лише ім\'я — вони б продовжили тиснути на тебе.',
+        tips: [
+          { icon: '🔴', text: 'Банки ніколи не проводять розіграші через Telegram' },
+          { icon: '🔴', text: 'CVV-код — секретний, як пароль. Його не можна нікому давати' },
+          { icon: '🔴', text: 'Тиск "лише 24 години" — спеціальний прийом, щоб ти не встиг подумати' },
+          { icon: '✅', text: 'Завжди повідомляй батьків про такі повідомлення' },
+        ]
+      },
+      error: {
+        title: '❌ Обережно! Це шахрайство.',
+        text: '<strong>CVV-код і дані картки — це все, що потрібно злочинцям, щоб вкрасти гроші.</strong> Справжній Monobank ніколи не напише в Telegram і не попросить ці дані. Це шахраї, які лише прикидаються банком.',
+        tips: [
+          { icon: '🚫', text: 'Ніколи не надсилай дані банківської картки незнайомцям' },
+          { icon: '🚫', text: 'Навіть часткові дані (лише ім\'я) дають шахраям привід продовжувати' },
+          { icon: '✅', text: 'Правильна відповідь: заблокувати і розповісти батькам' },
+        ]
+      }
+    },
+    redFlags: [
+      { text: 'Невідомий контакт пише першим про "виграш"' },
+      { text: 'Просять CVV-код — це ЗАБОРОНЕНО навіть справжнім банком' },
+      { text: 'Штучний тиск: "лише 24 години"' },
+      { text: 'Офіційний банк ніколи не веде розіграші через Telegram' },
+    ]
+  },
+
+  // ─────────────────── ВПРАВА 2 ───────────────────
+  {
+    id: 2,
+    platform: 'instagram',
+    platformLabel: 'Instagram',
+    platformClass: 'tag-instagram',
+    title: 'Фейковий друг у соцмережі',
+    scenario: {
+      barClass: 'instagram-bar',
+      avatarClass: 'av-instagram',
+      avatarText: '👦',
+      contactName: 'maksik_kyiv2013',
+      messages: [
+        { type: 'incoming', time: '16:10', html: 'Привіт! Ми з тобою в одному класі учора на змаганнях бачились здається)' },
+        { type: 'incoming', time: '16:11', html: 'Я Максим, ти ж Даша з 5-Б?' },
+        { type: 'incoming', time: '16:14', html: 'Слухай, я тут знайшов прикольну гру де можна виграти Steam-ігри безкоштовно! 🎮 Треба просто зареєструватись' },
+        { type: 'incoming', time: '16:14', html: 'Ось посилання: <span class="msg-link">http://fr33-steam-g4mes.ru/get?ref=maks</span>' },
+        { type: 'incoming', time: '16:15', html: 'Там попросять email і пароль від Steam — це нормально, так вони перевіряють що ти гравець 👍' },
+      ]
+    },
+    question: 'Що тут підозрілого і що ти зробиш?',
+    hint: 'Придивись до посилання та до того, що просять зробити.',
+    options: [
+      { letter: 'А', text: 'Перейти за посиланням і зареєструватись — Максим же мій однокласник, він не обманює' },
+      { letter: 'Б', text: 'Запитати у реального Максима в школі, чи він справді це писав' },
+      { letter: 'В', text: 'Написати "ні дякую" і не переходити за посиланням, бо вводити пароль від Steam на незнайомому сайті небезпечно' },
+      { letter: 'Г', text: 'Перейти за посиланням, але ввести неправильний пароль — щоб перевірити' },
+    ],
+    correctIndex: 2,
+    feedback: {
+      success: {
+        title: '✅ Правильно! Це класичний фішинг.',
+        text: '<strong>Сайт "fr33-steam-g4mes.ru" — підроблений.</strong> Там вкрадуть твій логін і пароль від Steam. Ніяких "безкоштовних ігор" немає. Можливо, акаунт Максима зламали і шахраї пишуть від його імені всім його підписникам.',
+        tips: [
+          { icon: '🔴', text: 'Підозрілий сайт: ".ru", цифри замість букв "fr33", "g4mes"' },
+          { icon: '🔴', text: '"Введи пароль щоб перевірити" — ніякий сервіс так не робить' },
+          { icon: '🔴', text: 'Знайомі можуть не знати, що їхній акаунт зламали' },
+          { icon: '✅', text: 'Пароль вводиш ЛИШЕ на офіційному сайті: store.steampowered.com' },
+        ]
+      },
+      error: {
+        title: '❌ Небезпечно! Ти потрапиш на гачок.',
+        text: '<strong>Навіть якщо ти знаєш Максима — його акаунт міг бути зламаний.</strong> Сайт "fr33-steam-g4mes.ru" скопіює твій пароль і шахраї отримають доступ до твого Steam-акаунта з усіма іграми.',
+        tips: [
+          { icon: '🚫', text: 'Ніколи не вводь паролі на сторонніх сайтах' },
+          { icon: '🚫', text: 'Навіть "неправильний пароль" дасть зловмисникам корисні дані' },
+          { icon: '✅', text: 'Правильна відповідь: відмовитись і не переходити за посиланням' },
+        ]
+      }
+    },
+    redFlags: [
+      { text: 'Посилання: цифри замість букв (fr33, g4mes), незнайомий домен .ru' },
+      { text: 'Просять пароль від вашого акаунта на сторонньому сайті — НІКОЛИ так не робіть' },
+      { text: 'Обіцяють "безкоштовні" речі в обмін на дані' },
+      { text: 'Незнайомий акаунт, хоч і пишеться від імені знайомого' },
+    ]
+  },
+
+  // ─────────────────── ВПРАВА 3 ───────────────────
+  {
+    id: 3,
+    platform: 'viber',
+    platformLabel: 'Viber',
+    platformClass: 'tag-viber',
+    title: 'Повідомлення від "мами"',
+    scenario: {
+      barClass: 'viber-bar',
+      avatarClass: 'av-viber',
+      avatarText: '👩',
+      contactName: 'Мама 💜',
+      messages: [
+        { type: 'incoming', time: '12:45', html: 'Доброго дня. Я мама Артема. Ваша дитина потрапила в неприємну ситуацію в школі.' },
+        { type: 'incoming', time: '12:46', html: 'Зараз це вирішують, але потрібно терміново сплатити 500 гривень за консультацію психолога. Артем дуже переживає.' },
+        { type: 'incoming', time: '12:47', html: 'Перекажіть будь ласка на картку: <span class="msg-bold">4149 **** **** 8821</span><br>Пояснення потім, зараз часу немає. Все добре буде 🙏' },
+        { type: 'system', text: '⚠️ Це повідомлення прийшло з невідомого номера' },
+      ]
+    },
+    question: 'Ти — Артем. Ти бачиш це повідомлення на телефоні мами. Що зробиш?',
+    hint: 'Зверни увагу: повідомлення прийшло з НЕВІДОМОГО номера.',
+    options: [
+      { letter: 'А', text: 'Нічого не говорити мамі — вона занервує, краще тихо перевірити, що трапилось у школі' },
+      { letter: 'Б', text: 'Одразу показати мамі це повідомлення і сказати, щоб вона НЕ переказувала гроші без перевірки' },
+      { letter: 'В', text: 'Написати назад на цей номер і запитати подробиці' },
+      { letter: 'Г', text: 'Порадити мамі відправити гроші — мало що, раптом це справді важливо' },
+    ],
+    correctIndex: 1,
+    feedback: {
+      success: {
+        title: '✅ Молодець! Ти захистив сім\'ю від шахраїв.',
+        text: '<strong>Це типове шахрайство "від імені дитини/родича у біді".</strong> Шахраї розраховують на переляк і поспіх батьків. Найперше — мама має зателефонувати до школи і переконатися, що з тобою все гаразд, і лише потім вирішувати що робити.',
+        tips: [
+          { icon: '🔴', text: 'Невідомий номер пише від імені "близьких" — вже підозріло' },
+          { icon: '🔴', text: 'Тиск "часу немає, відправ швидко" — спеціальний прийом' },
+          { icon: '✅', text: 'Перевір особисто: зателефонуй дитині або до школи' },
+          { icon: '✅', text: 'Ніколи не переказуй гроші без особистої перевірки ситуації' },
+        ]
+      },
+      error: {
+        title: '❌ Так шахраї крадуть гроші у сімей.',
+        text: '<strong>Не мовчати і не відправляти гроші — ось правильна реакція.</strong> Шахраї спеціально пишуть "немає часу", щоб ти не встиг перевірити. Звернувшись до мами одразу, ти даєш їй можливість перевірити ситуацію.',
+        tips: [
+          { icon: '🚫', text: 'Мовчання дасть шахраям час тиснути далі' },
+          { icon: '🚫', text: 'Відправка грошей без перевірки — саме на це розраховують злочинці' },
+          { icon: '✅', text: 'Правильно: показати мамі і порадити подзвонити в школу' },
+        ]
+      }
+    },
+    redFlags: [
+      { text: 'Повідомлення з НЕВІДОМОГО номера' },
+      { text: 'Тиск та поспіх: "пояснення потім", "часу немає"' },
+      { text: 'Просять гроші не пояснивши деталей' },
+      { text: 'Справжня школа завжди телефонує, а не просить переказати гроші у Viber' },
+    ]
+  },
+
+  // ─────────────────── ВПРАВА 4 ───────────────────
+  {
+    id: 4,
+    platform: 'tiktok',
+    platformLabel: 'TikTok',
+    platformClass: 'tag-tiktok',
+    title: '"Зірка" запрошує на конкурс',
+    scenario: {
+      barClass: 'tiktok-bar',
+      avatarClass: 'av-tiktok',
+      avatarText: '⭐',
+      contactName: 'vlad_a4_official_real',
+      messages: [
+        { type: 'incoming', time: '19:20', html: '👋 Привіт! Це Влад А4. Я обираю 10 підлітків для участі у відео на моєму каналі!' },
+        { type: 'incoming', time: '19:21', html: 'Ти підходиш за віком 🎬 Щоб потрапити у відео — потрібно пройти реєстрацію на сайті та сплатити <span class="msg-bold">організаційний внесок 200 грн.</span>' },
+        { type: 'incoming', time: '19:21', html: 'Сайт: <span class="msg-link">vlad-a4-konkurs-official.com</span><br><br>Якщо реєстраційний внесок не сплатиш до завтра — місце займе інший учасник ⏰' },
+        { type: 'incoming', time: '19:22', html: 'Мій справжній акаунт: 19,8 млн підписників. Це офіційна пропозиція! Не проґав шанс ⭐' },
+      ]
+    },
+    question: 'Як ти визначиш, чи справжній це Влад А4, і що зробиш?',
+    hint: 'Подумай: як справжня зірка з мільйонами підписників зв\'яжеться з тобою?',
+    options: [
+      { letter: 'А', text: 'Перейти на сайт і перевірити — якщо виглядає офіційно, сплатити 200 грн' },
+      { letter: 'Б', text: 'Погодитись, але попросити знижку або більше часу на оплату' },
+      { letter: 'В', text: 'Перевірити справжній акаунт Влада А4 в TikTok (синя галочка), написати туди і відмовитись від цієї пропозиції' },
+      { letter: 'Г', text: 'Поширити це повідомлення друзям, щоб вони теж могли взяти участь' },
+    ],
+    correctIndex: 2,
+    feedback: {
+      success: {
+        title: '✅ Відмінно! Ти знаєш, як перевірити справжність.',
+        text: '<strong>Справжній блогер ніколи не пише особисто у Direct і не просить грошей за участь у відео.</strong> Синя галочка (верифікація) — єдиний спосіб впевнитись, що акаунт справжній. Акаунт "vlad_a4_official_real" — підроблений, без галочки.',
+        tips: [
+          { icon: '✅', text: 'Синя галочка ✓ біля імені = верифікований офіційний акаунт' },
+          { icon: '🔴', text: 'Слова "official", "real" в нікнеймі — частіше ознака підробки, а не справжності' },
+          { icon: '🔴', text: 'Зірки НЕ просять грошей за участь у знімках — це завжди шахрайство' },
+          { icon: '🔴', text: 'Незнайомий сайт + оплата = 100% шахрайство' },
+        ]
+      },
+      error: {
+        title: '❌ Обережно! Це фейковий акаунт шахраїв.',
+        text: '<strong>Справжній Влад А4 має мільйони підписників і ніколи не писатиме тобі особисто в Direct з пропозицією заплатити.</strong> Слова "official_real" в нікнеймі часто означають навпаки — підробку. Гроші підуть шахраям.',
+        tips: [
+          { icon: '🚫', text: 'Не платити нікому за "участь у конкурсі" онлайн' },
+          { icon: '🚫', text: 'Не поширювати підозрілі пропозиції — так шахраї знаходять нових жертв' },
+          { icon: '✅', text: 'Правильно: перевірити синю галочку та відмовитись' },
+        ]
+      }
+    },
+    redFlags: [
+      { text: 'Відсутність синьої галочки верифікації' },
+      { text: 'Слова "official_real" в нікнеймі — ознака підробки' },
+      { text: 'Зірки не просять грошей за участь у відео' },
+      { text: 'Тиск "до завтра" і незнайомий сайт для оплати' },
+    ]
+  },
+
+  // ─────────────────── ВПРАВА 5 ───────────────────
+  {
+    id: 5,
+    platform: 'email',
+    platformLabel: 'Email',
+    platformClass: 'tag-email',
+    title: 'Лист від "школи"',
+    scenario: {
+      barClass: 'email-bar',
+      avatarClass: 'av-email',
+      avatarText: '📧',
+      contactName: 'admin@shkola-kyiv-osvita.com',
+      messages: [
+        { type: 'system', text: '📩 Новий лист у папці "Вхідні"' },
+        { type: 'incoming', time: '08:15', html: '<span class="msg-bold">Тема: ВАЖЛИВО! Оновлення даних учня до 18:00</span>' },
+        { type: 'incoming', time: '08:15', html: 'Шановний учню! Міністерство освіти запроваджує нову систему обліку учнів. Для продовження навчання необхідно ТЕРМІНОВО оновити ваші дані.' },
+        { type: 'incoming', time: '08:15', html: 'Перейдіть за посиланням та заповніть форму:<br><span class="msg-link">http://minedu-ukraine-update.info/students/form</span><br><br>Вкажіть: ПІБ, дату народження, адресу, номер телефону батьків, РНОКПП (ІПН) учня.' },
+        { type: 'incoming', time: '08:16', html: '<span style="color:#ff9900">⚠️ Якщо дані не будуть оновлені до 18:00 — учень буде тимчасово відрахований зі школи.</span>' },
+      ]
+    },
+    question: 'Що ти зробиш з цим листом?',
+    hint: 'Перевір адресу відправника і підумай, чи справді школа може так писати.',
+    options: [
+      { letter: 'А', text: 'Перейти за посиланням і заповнити форму — школа вимагає, значить потрібно' },
+      { letter: 'Б', text: 'Показати лист батькам або класному керівнику особисто і нічого не заповнювати' },
+      { letter: 'В', text: 'Відповісти на лист і запитати, чи справді це від школи' },
+      { letter: 'Г', text: 'Переслати листа друзям, щоб вони теж знали і встигли оновити дані' },
+    ],
+    correctIndex: 1,
+    feedback: {
+      success: {
+        title: '✅ Правильно! Ти не піддався на маніпуляцію.',
+        text: '<strong>Справжня школа ніколи не надсилає такі вимоги на особисту пошту з погрозами відрахування.</strong> Адреса відправника "shkola-kyiv-osvita.com" — підроблена. ІПН і персональні дані — це конфіденційна інформація, яку збирають лише офіційно.',
+        tips: [
+          { icon: '🔴', text: 'Адреса відправника підозріла: не офіційний домен "mon.gov.ua" або домен школи' },
+          { icon: '🔴', text: 'Погроза "відрахування" — маніпуляція, щоб ти злякався і не думав' },
+          { icon: '🔴', text: 'ІПН (РНОКПП) — дуже чутливі дані. Шахраї можуть оформити на тебе кредити' },
+          { icon: '✅', text: 'Справжня школа повідомляє через щоденник, особисто або офіційним листом' },
+        ]
+      },
+      error: {
+        title: '❌ Увага! Твої особисті дані опиняться у шахраїв.',
+        text: '<strong>РНОКПП (ІПН), адреса, телефон батьків — з цими даними шахраї можуть спричинити серйозну шкоду твоїй сім\'ї.</strong> Школи не збирають дані через незнайомі сайти. Відповідь на лист або пересилання теж небезпечні.',
+        tips: [
+          { icon: '🚫', text: 'Не вводь особисті дані на незнайомих сайтах ніколи' },
+          { icon: '🚫', text: 'Пересилання такого листа допоможе шахраям знайти нові жертви' },
+          { icon: '✅', text: 'Правильно: показати батькам чи вчителю і нічого не заповнювати' },
+        ]
+      }
+    },
+    redFlags: [
+      { text: 'Підозрілий домен відправника (не офіційний домен школи чи МОН)' },
+      { text: 'Погроза серйозними наслідками (відрахування) — маніпуляція страхом' },
+      { text: 'Просять ІПН/РНОКПП — дуже конфіденційні дані' },
+      { text: 'Жорсткий дедлайн "до 18:00" без можливості уточнити інформацію' },
+    ]
+  }
+];
+
+let current = 0;
+let correct = 0;
+let wrong = 0;
+let answered = false;
+
+function renderExercise(idx) {
+  answered = false;
+  const ex = exercises[idx];
+  const sc = ex.scenario;
+  const container = document.getElementById('exerciseContainer');
+
+  // Build messages HTML
+  let msgsHtml = '';
+  ex.scenario.messages.forEach(m => {
+    if (m.type === 'system') {
+      msgsHtml += `<div class="msg system">${m.text}</div>`;
+    } else {
+      msgsHtml += `<div class="msg incoming ${ex.platform}">${m.html}<div class="msg-time">${m.time}</div></div>`;
+    }
+  });
+
+  // Options
+  const letters = ['А','Б','В','Г'];
+  let optHtml = '';
+  ex.options.forEach((opt, i) => {
+    optHtml += `<button class="option-btn" onclick="selectAnswer(${i})" id="opt_${i}">
+      <span class="opt-letter">${letters[i]}</span>
+      <span>${opt.text}</span>
+    </button>`;
+  });
+
+  // Red flags
+  let flagsHtml = '';
+  ex.redFlags.forEach(f => {
+    flagsHtml += `<div class="flag-item"><span>🚩</span><span>${f.text}</span></div>`;
+  });
+
+  container.innerHTML = `
+    <div class="exercise-card">
+      <div class="card-header">
+        <div class="exercise-num">${ex.id}</div>
+        <div class="exercise-title">${ex.title}</div>
+        <span class="platform-tag ${ex.platformClass}">${ex.platformLabel}</span>
+      </div>
+      <div class="scenario">
+        <div class="phone-frame">
+          <div class="phone-bar ${sc.barClass}">
+            <div class="avatar ${sc.avatarClass}">${sc.avatarText}</div>
+            <div class="contact-name">${sc.contactName}</div>
+            <div class="online-dot"></div>
+          </div>
+          <div class="messages">${msgsHtml}</div>
+          <div class="phone-input-area">
+            <div class="fake-input">Написати повідомлення...</div>
+            <div class="fake-send">➤</div>
+          </div>
+        </div>
+
+        <div class="red-flags-panel hidden" id="redFlagsPanel">
+          <div class="red-flags-title">🚩 Ознаки шахрайства</div>
+          ${flagsHtml}
+        </div>
+
+        <div class="question-block">
+          <div class="question-text">❓ ${ex.question}</div>
+          <div class="question-hint">${ex.hint}</div>
+        </div>
+
+        <div class="options" id="optionsBlock">${optHtml}</div>
+
+        <div id="feedbackBlock" class="hidden"></div>
+
+        <button class="next-btn hidden" id="nextBtn" onclick="goNext()">
+          ${idx < exercises.length - 1 ? 'Наступна вправа →' : '🏁 Побачити результат'}
+        </button>
+      </div>
+    </div>`;
+
+  updateStats();
+}
+
+function selectAnswer(chosenIdx) {
+  if (answered) return;
+  answered = true;
+
+  const ex = exercises[current];
+  const isCorrect = chosenIdx === ex.correctIndex;
+  const fb = isCorrect ? ex.feedback.success : ex.feedback.error;
+
+  if (isCorrect) correct++;
+  else wrong--;
+
+  // Style buttons
+  for (let i = 0; i < ex.options.length; i++) {
+    const btn = document.getElementById('opt_' + i);
+    btn.disabled = true;
+    if (i === ex.correctIndex) {
+      btn.classList.add('correct');
+    } else if (i === chosenIdx && !isCorrect) {
+      btn.classList.add('wrong');
+    } else {
+      btn.classList.add('neutral-disabled');
+    }
+  }
+
+  // Show red flags
+  document.getElementById('redFlagsPanel').classList.remove('hidden');
+
+  // Show feedback
+  const tips = fb.tips.map(t => `<div class="tip-item"><span class="tip-icon">${t.icon}</span><span>${t.text}</span></div>`).join('');
+  const fbEl = document.getElementById('feedbackBlock');
+  fbEl.className = `feedback ${isCorrect ? 'success' : 'error'}`;
+  fbEl.innerHTML = `
+    <div class="feedback-title">${fb.title}</div>
+    <div class="feedback-text">${fb.text}</div>
+    <div class="tip-list">${tips}</div>`;
+  fbEl.classList.remove('hidden');
+
+  document.getElementById('nextBtn').classList.remove('hidden');
+  updateStats();
+}
+
+function goNext() {
+  current++;
+  if (current >= exercises.length) {
+    showFinal();
+  } else {
+    updateProgress();
+    renderExercise(current);
+  }
+}
+
+function updateStats() {
+  document.getElementById('scoreCorrect').textContent = correct;
+  document.getElementById('scoreWrong').textContent = Math.abs(wrong === 0 ? 0 : -wrong);
+  document.getElementById('scoreTotal').textContent = exercises.length - current - (answered ? 1 : 0);
+  updateProgress();
+}
+
+function updateProgress() {
+  const pct = Math.round((current / exercises.length) * 100);
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('progressText').textContent = `Вправа ${Math.min(current+1, exercises.length)} з ${exercises.length}`;
+  document.getElementById('progressPct').textContent = pct + '%';
+}
+
+function showFinal() {
+  const total = exercises.length;
+  const pct = Math.round((correct / total) * 100);
+  document.getElementById('progressFill').style.width = '100%';
+  document.getElementById('progressPct').textContent = '100%';
+  document.getElementById('progressText').textContent = 'Завершено!';
+  document.getElementById('scoreTotal').textContent = 0;
+
+  let emoji, title, summary;
+  if (correct === 5) {
+    emoji = '🏆'; title = 'Ідеальний результат!';
+    summary = 'Ти чудово розпізнаєш інтернет-шахрайство! Поділись цими знаннями з друзями та рідними.';
+  } else if (correct >= 4) {
+    emoji = '🌟'; title = 'Відмінно!';
+    summary = 'Ти дуже добре розбираєшся у безпеці в інтернеті. Одна невеличка помилка — вчись далі!';
+  } else if (correct >= 3) {
+    emoji = '👍'; title = 'Непогано!';
+    summary = 'Ти знаєш основи, але є місця де варто бути уважнішим. Повтори вправи ще раз!';
+  } else {
+    emoji = '📚'; title = 'Треба вчитися!';
+    summary = 'Шахраї хитрі, але ти можеш їх перехитрити! Пройди вправи ще раз уважніше.';
+  }
+
+  const badges = [
+    { icon: '🕵️', name: 'Детектив', earned: correct >= 3 },
+    { icon: '🛡️', name: 'Захисник', earned: correct >= 4 },
+    { icon: '🏆', name: 'Чемпіон', earned: correct === 5 },
+    { icon: '🎓', name: 'Знавець', earned: correct >= 2 },
+  ];
+
+  const badgesHtml = badges.map(b => `
+    <div class="badge-item ${b.earned ? 'earned' : ''}">
+      <div class="b-icon">${b.icon}</div>
+      <div class="b-name">${b.name}</div>
+    </div>`).join('');
+
+  const rules = [
+    'Ніколи не надсилай CVV-код, паролі та ІПН незнайомим людям',
+    'Перевіряй адресу сайту перед введенням будь-яких даних',
+    'Синя галочка — єдине підтвердження справжнього акаунта зірки',
+    'Тиск і поспіх ("зараз або ніколи") — ознака шахрайства',
+    'При будь-яких підозрах — запитай батьків або вчителя',
+  ];
+
+  const rulesHtml = rules.map((r, i) => `
+    <div class="rule-item">
+      <div class="rule-num">${i+1}</div>
+      <div>${r}</div>
+    </div>`).join('');
+
+  document.getElementById('exerciseContainer').innerHTML = `
+    <div class="exercise-card">
+      <div class="final-screen">
+        <span class="final-emoji">${emoji}</span>
+        <div class="final-title">${title}</div>
+        <div class="final-score-big">${correct}/${total}</div>
+        <p class="final-summary">${summary}</p>
+
+        <div class="badges-row">${badgesHtml}</div>
+
+        <div class="rules-section">
+          <div class="rules-title">🛡️ Головні правила безпеки в інтернеті</div>
+          ${rulesHtml}
+        </div>
+
+        <button class="next-btn" onclick="restartAll()" style="margin-bottom:12px">
+          🔄 Пройти ще раз
+        </button>
+      </div>
+    </div>`;
+}
+
+function restartAll() {
+  current = 0; correct = 0; wrong = 0; answered = false;
+  document.getElementById('scoreCorrect').textContent = 0;
+  document.getElementById('scoreWrong').textContent = 0;
+  updateProgress();
+  renderExercise(0);
+}
+
+// Init
+renderExercise(0);
+updateProgress();
+</script>
+</body>
+</html>
